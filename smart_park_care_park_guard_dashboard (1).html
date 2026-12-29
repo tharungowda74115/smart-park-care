@@ -1,0 +1,539 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Park Care — Park Guard Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1A7444',
+        'on-success': '#FFFFFF',
+        'success-container': '#C2FFD1',
+        'on-success-container': '#00210E',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDEA8',
+        'on-warning-container': '#321B00',
+        'light-primary': '#005A31',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A7444',
+        'light-on-primary-container': '#A0F7BB',
+        'light-secondary': '#3B5CA2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9E2FF',
+        'light-on-secondary-container': '#001944',
+        'light-tertiary': '#83333C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDADB',
+        'light-on-tertiary-container': '#40000E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FBF3',
+        'light-on-background': '#181D19',
+        'light-surface': '#F7FBF3',
+        'light-surface-dim': '#D7DBD4',
+        'light-surface-bright': '#F7FBF3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5EE',
+        'light-surface-container': '#EBEFE8',
+        'light-surface-container-high': '#E5E9E2',
+        'light-surface-container-highest': '#DFE4DD',
+        'light-on-surface': '#181D19',
+        'light-surface-variant': '#DAE5DA',
+        'light-on-surface-variant': '#3F4941',
+        'light-outline': '#6F7A70',
+        'light-outline-variant': '#BEC9BE',
+        'light-inverse-surface': '#2D322D',
+        'light-inverse-on-surface': '#EEF2EB',
+        'light-inverse-primary': '#83D89F',
+        'dark-primary': '#83D89F',
+        'dark-on-primary': '#00391D',
+        'dark-primary-container': '#1A7444',
+        'dark-on-primary-container': '#A0F7BB',
+        'dark-secondary': '#AFC6FF',
+        'dark-on-secondary': '#002D6D',
+        'dark-secondary-container': '#22478B',
+        'dark-on-secondary-container': '#D9E2FF',
+        'dark-tertiary': '#FFB2B7',
+        'dark-on-tertiary': '#5D1621',
+        'dark-tertiary-container': '#7A2C36',
+        'dark-on-tertiary-container': '#FFDADB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101411',
+        'dark-on-background': '#DFE4DD',
+        'dark-surface': '#101411',
+        'dark-surface-dim': '#101411',
+        'dark-surface-bright': '#363A36',
+        'dark-surface-container-lowest': '#0B0F0C',
+        'dark-surface-container-low': '#181D19',
+        'dark-surface-container': '#1C211D',
+        'dark-surface-container-high': '#262B27',
+        'dark-surface-container-highest': '#313631',
+        'dark-on-surface': '#DFE4DD',
+        'dark-surface-variant': '#3F4941',
+        'dark-on-surface-variant': '#BEC9BE',
+        'dark-outline': '#899389',
+        'dark-outline-variant': '#3F4941',
+        'dark-inverse-surface': '#DFE4DD',
+        'dark-inverse-on-surface': '#2D322D',
+        'dark-inverse-primary': '#0D6C3D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada"', 'sans-serif'],
+        'headline': ['"Radio Canada"', 'sans-serif'],
+        'title': ['"Radio Canada"', 'sans-serif'],
+        'body': ['"Fredoka"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&amp;family=Radio+Canada:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky App Header (Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield_person</span>
+        </div>
+        <div>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">Guard Rajesh Kumar</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cubbon Park · On Duty</p>
+        </div>
+      </div>
+
+      <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md shrink-0">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">notifications</span>
+        <span id="alert-count-badge">1 Urgent</span>
+      </span>
+    </header>
+
+    <!-- Main Guard Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-28 flex flex-col gap-gutter-lg">
+
+      <!-- Toast Feedback Banner -->
+      <div id="guard-toast" role="status" class="hidden rounded-lg bg-success-container text-on-success-container border border-success px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">check_circle</span>
+        <p id="guard-toast-text" data-design-text-token="body-sm" class="font-body text-body-sm"></p>
+      </div>
+
+      <!-- Glanceable Metrics -->
+      <section aria-label="Task summary" class="grid grid-cols-3 gap-gutter-sm items-stretch">
+        <div class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pending</span>
+          <span id="metric-pending" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-error tabular-nums">1</span>
+        </div>
+        <div class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">In Progress</span>
+          <span id="metric-progress" data-design-text-token="headline-md" class="font-headline text-headline-md text-warning tabular-nums">1</span>
+        </div>
+        <div class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Resolved</span>
+          <span id="metric-resolved" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">4</span>
+        </div>
+      </section>
+
+      <!-- Task Status Tabs -->
+      <section aria-label="Filter guard tasks" class="flex items-center gap-gutter-sm overflow-x-auto">
+        <button type="button" data-tab="all" aria-pressed="true" class="guard-tab inline-flex items-center justify-center min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">All Tasks</span>
+        </button>
+        <button type="button" data-tab="pending" aria-pressed="false" class="guard-tab inline-flex items-center justify-center min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-md">Pending</span>
+        </button>
+        <button type="button" data-tab="in-progress" aria-pressed="false" class="guard-tab inline-flex items-center justify-center min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-md">In Progress</span>
+        </button>
+        <button type="button" data-tab="resolved" aria-pressed="false" class="guard-tab inline-flex items-center justify-center min-h-[36px] px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-md">Solved Proof</span>
+        </button>
+      </section>
+
+      <!-- Urgent New Complaint Card (Pending) -->
+      <article id="task-urgent" data-task-status="pending" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="task-card rounded-lg bg-light-surface-container-lowest border border-light-error p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <div class="flex items-center gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-error tabular-nums">#SPC-2051</span>
+              <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md">Urgent</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface mt-gutter-xs">Broken playground equipment</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cubbon Park · Children&#39;s Zone</p>
+          </div>
+          <span id="urgent-status-pill" data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md shrink-0">Pending</span>
+        </header>
+
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8JNO3vI2QUiNdIZeczOMhmglo0st5F9fm_9pWGaA3GbnO4VQHBpYrygkPei8QPjDGrphdXGwC6sBtKqMD-L28hku_l5rvbXDN8Jcrtf4GBzEH7fdzcfnlwvo88nwJZwCw7o9Rd8GBj2TS5gU_Vks2u4kD_WEbUIiZsUOJGemgDfa8TzzMt3NMXHj89TnpR6DGurU7Qhhps7GUhV_P5IXsLBF5qrXnxPH10gjKIjWhFCjvjI2xKMXwKrIF6MfjX6s" alt="Broken swing chain reported at Cubbon Park playground" class="w-full h-36 object-cover rounded-md border border-light-outline-variant">
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+          Chain link snapped on the toddler swing set; area needs immediate cordoning and repair.
+        </p>
+
+        <div class="flex items-center justify-between gap-gutter-sm text-light-on-surface-variant">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">12.97685, 77.59340</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">2 mins ago · 180 m away</span>
+        </div>
+
+        <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <button id="accept-urgent-btn" type="button" class="flex-1 min-h-[44px] px-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">Accept &amp; Start</span>
+          </button>
+          <button type="button" data-lat="12.97685" data-lng="77.59340" data-zone="Children&#39;s Zone · 180 m" class="navigate-btn inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions</span>
+            <span data-design-text-token="label-lg">Navigate</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Ongoing Maintenance Task Card (In Progress -> Upload Proof) -->
+      <article id="task-ongoing" data-task-status="in-progress" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="task-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">#SPC-2048</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Overflowing dustbins</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cubbon Park · East Trail</p>
+          </div>
+          <span id="ongoing-status-pill" data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md shrink-0">In Progress</span>
+        </header>
+
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlAeUpUDi1e1cZ_yhFfdubFNC-cQDZaCOlQ13HGF1-PlFIeP22I9onOGT3XqCfLI3RFWtSzQ1elSku2srDBSOjjbNFAnPtG265sgSYd1uVLjAmVnqN7mNF3EhXb6Tv7EJssH6uQxWiyx2u9jV6hbHQ8Dj5FOA2jtW7oixkt-c3ohd-jnDoSyZlOtSMH-O4OArAeaSwv9NpaBbqCbIBQI2ZjuCBvYLvQ44xQTE1hr9qACphGCSF_F4M4jpWk188" alt="Overflowing dustbin along East Trail" class="w-full h-32 object-cover rounded-md border border-light-outline-variant">
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+          Two bins near the children&#39;s seating area are full and spilling onto the path.
+        </p>
+
+        <div class="flex items-center justify-between gap-gutter-sm text-light-on-surface-variant">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">12.97620, 77.59290</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Started 10:28 AM</span>
+        </div>
+
+        <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <button id="open-proof-btn" type="button" class="flex-1 min-h-[44px] px-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">Upload Proof &amp; Resolve</span>
+          </button>
+          <button type="button" data-lat="12.97620" data-lng="77.59290" data-zone="East Trail · 95 m" class="navigate-btn inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions</span>
+            <span data-design-text-token="label-lg">Navigate</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Solved Problems with Photo Proof -->
+      <div id="solved-proof-list" class="flex flex-col gap-gutter-md">
+        <article data-task-status="resolved" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="task-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">#SPC-2031</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Overflowing dustbins</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cubbon Park · Lotus Pond</p>
+            </div>
+            <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+              <span>Proof Saved</span>
+            </span>
+          </header>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlAeUpUDi1e1cZ_yhFfdubFNC-cQDZaCOlQ13HGF1-PlFIeP22I9onOGT3XqCfLI3RFWtSzQ1elSku2srDBSOjjbNFAnPtG265sgSYd1uVLjAmVnqN7mNF3EhXb6Tv7EJssH6uQxWiyx2u9jV6hbHQ8Dj5FOA2jtW7oixkt-c3ohd-jnDoSyZlOtSMH-O4OArAeaSwv9NpaBbqCbIBQI2ZjuCBvYLvQ44xQTE1hr9qACphGCSF_F4M4jpWk188" alt="Before maintenance: overflowing dustbin" class="w-full h-24 object-cover rounded-md border border-light-outline-variant">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Before</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1PlSVoUVUasZ2_jzotCZJLsOi4TX0T_2d1C207B7yEf14biUilrf8kZCyZao-tj_CZZESEZXxLWTiteeslt4EsW7pJVquu-V54cuLDFnCJJmhJwPe-9qsliIMVZT554akjaBmaUdFob-fNfLGe14Tv0TS2sCckZdtYas8y1guXV2_pEiTeWix01rOYtcNEyVD8AcP2iXpztvLvCJWBaRsactoy4D-YT3ngF9YuErcnKiKy6sssb76PxrHymx9Fi4" alt="After maintenance: cleaned dustbin proof" class="w-full h-24 object-cover rounded-md border border-light-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">After · Guard Proof</span>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Emptied both bins, replaced liners, and swept surrounding walkway. User notified.
+          </p>
+        </article>
+      </div>
+
+    </main>
+
+    <!-- GPS Navigation Modal -->
+    <div id="nav-modal" role="dialog" aria-modal="true" aria-labelledby="nav-modal-title" class="hidden fixed inset-0 z-30 bg-light-on-surface/50 flex items-end justify-center">
+      <div class="w-full max-w-[390px] bg-light-surface-container-lowest rounded-t-xl border-t border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="nav-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">GPS Park Navigation</h2>
+          <button id="close-nav-modal" type="button" aria-label="Close navigation" class="w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="relative rounded-lg overflow-hidden border border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDeuYD63-of9qIOtPaFayg0Y1cVd4ywsAmMIBDgbRsxslkJTUvdKhPSqVTAqoZG_zYi9Jj5HdsM5WubshO926Yluoch3BNOBv-JCvNz1Zv_uzWH0gftbtU1Ji4hXd_J6nvx1keWyrfFiOQ82p1ztATOW9jupj4keEPbcH-0Y6PpfsYeu6Luddc3Cd2qoxvUJGhUvMZZYXnn9KDHq5w5tVV0FAsixos69UeaXOERwbKAPQDwDLwnkWpwUg" alt="Park map route to reported issue" class="w-full h-40 object-cover">
+          <div class="absolute bottom-gutter-sm left-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-gutter-md py-gutter-xs flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">directions_walk</span>
+            <span id="nav-zone-text" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Children&#39;s Zone · 180 m</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm rounded-md bg-light-surface-container-low p-gutter-md">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Target GPS</span>
+          <span id="nav-coords-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">12.97685, 77.59340</span>
+        </div>
+        <a id="gmaps-external-link" href="https://maps.google.com/?q=12.97685,77.59340" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] inline-flex items-center justify-center gap-gutter-sm rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">map</span>
+          <span data-design-text-token="label-lg">Open in Google Maps</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Resolution Proof Upload Modal -->
+    <div id="proof-modal" role="dialog" aria-modal="true" aria-labelledby="proof-modal-title" class="hidden fixed inset-0 z-30 bg-light-on-surface/50 flex items-end justify-center">
+      <div class="w-full max-w-[390px] bg-light-surface-container-lowest rounded-t-xl border-t border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="proof-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Resolution Proof (#SPC-2048)</h2>
+          <button id="close-proof-modal" type="button" aria-label="Close proof upload" class="w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div id="proof-error" role="alert" class="hidden rounded-md bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-sm font-body text-body-sm">
+          Please enter a resolution description before marking this complaint as Resolved.
+        </div>
+
+        <!-- Before & After Comparison -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlAeUpUDi1e1cZ_yhFfdubFNC-cQDZaCOlQ13HGF1-PlFIeP22I9onOGT3XqCfLI3RFWtSzQ1elSku2srDBSOjjbNFAnPtG265sgSYd1uVLjAmVnqN7mNF3EhXb6Tv7EJssH6uQxWiyx2u9jV6hbHQ8Dj5FOA2jtW7oixkt-c3ohd-jnDoSyZlOtSMH-O4OArAeaSwv9NpaBbqCbIBQI2ZjuCBvYLvQ44xQTE1hr9qACphGCSF_F4M4jpWk188" alt="Before maintenance" class="w-full h-24 object-cover rounded-md border border-light-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Before (Citizen)</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <img id="after-proof-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB1PlSVoUVUasZ2_jzotCZJLsOi4TX0T_2d1C207B7yEf14biUilrf8kZCyZao-tj_CZZESEZXxLWTiteeslt4EsW7pJVquu-V54cuLDFnCJJmhJwPe-9qsliIMVZT554akjaBmaUdFob-fNfLGe14Tv0TS2sCckZdtYas8y1guXV2_pEiTeWix01rOYtcNEyVD8AcP2iXpztvLvCJWBaRsactoy4D-YT3ngF9YuErcnKiKy6sssb76PxrHymx9Fi4" alt="After maintenance proof" class="w-full h-24 object-cover rounded-md border border-light-primary">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <button id="change-after-photo" type="button" class="font-label text-label-md text-light-secondary underline">Camera</button>
+              <button id="gallery-after-photo" type="button" class="font-label text-label-md text-light-primary underline">Gallery</button>
+            </div>
+            <input id="after-photo-input" type="file" accept="image/*" capture="environment" class="hidden">
+            <input id="after-gallery-input" type="file" accept="image/*" class="hidden">
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Resolution description (required)</span>
+          <textarea id="resolution-note" rows="3" placeholder="Describe the maintenance work completed..." class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">Emptied both overflowing bins, replaced liners, and cleared litter along East Trail.</textarea>
+        </label>
+
+        <button id="confirm-resolve-btn" type="button" class="w-full min-h-[44px] inline-flex items-center justify-center gap-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+          <span data-design-text-token="label-lg">Mark Resolved &amp; Notify User</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Shell (Identical to sibling screens, Guard active) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-4 gap-gutter-xs">
+      <a href="../report-problem/ReportProblem.html" class="flex flex-col items-center justify-center py-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_circle</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Report</span>
+      </a>
+      <a href="../complaint-tracking/ComplaintTracking.html" class="flex flex-col items-center justify-center py-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">assignment</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Track</span>
+      </a>
+      <a href="#guard" aria-current="page" class="flex flex-col items-center justify-center py-gutter-xs rounded-md text-light-primary bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield_person</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Guard</span>
+      </a>
+      <a href="#admin" class="flex flex-col items-center justify-center py-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">admin_panel_settings</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Admin</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const guardToast = document.getElementById('guard-toast');
+      const guardToastText = document.getElementById('guard-toast-text');
+      const tabs = document.querySelectorAll('.guard-tab');
+      const taskCards = document.querySelectorAll('.task-card');
+
+      const acceptUrgentBtn = document.getElementById('accept-urgent-btn');
+      const taskUrgent = document.getElementById('task-urgent');
+      const urgentStatusPill = document.getElementById('urgent-status-pill');
+
+      const navModal = document.getElementById('nav-modal');
+      const closeNavModal = document.getElementById('close-nav-modal');
+      const navZoneText = document.getElementById('nav-zone-text');
+      const navCoordsText = document.getElementById('nav-coords-text');
+      const gmapsLink = document.getElementById('gmaps-external-link');
+
+      const proofModal = document.getElementById('proof-modal');
+      const openProofBtn = document.getElementById('open-proof-btn');
+      const closeProofModal = document.getElementById('close-proof-modal');
+      const changeAfterPhoto = document.getElementById('change-after-photo');
+      const afterPhotoInput = document.getElementById('after-photo-input');
+      const afterProofImg = document.getElementById('after-proof-img');
+      const resolutionNote = document.getElementById('resolution-note');
+      const proofError = document.getElementById('proof-error');
+      const confirmResolveBtn = document.getElementById('confirm-resolve-btn');
+      const ongoingStatusPill = document.getElementById('ongoing-status-pill');
+
+      function showToast(msg) {
+        guardToastText.textContent = msg;
+        guardToast.classList.remove('hidden');
+      }
+
+      // Tabs
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => {
+            t.setAttribute('aria-pressed', 'false');
+            t.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+            t.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+          });
+          tab.setAttribute('aria-pressed', 'true');
+          tab.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant');
+          tab.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+
+          const filter = tab.getAttribute('data-tab');
+          taskCards.forEach(card => {
+            if (filter === 'all' || card.getAttribute('data-task-status') === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Accept urgent task
+      acceptUrgentBtn.addEventListener('click', () => {
+        taskUrgent.setAttribute('data-task-status', 'in-progress');
+        urgentStatusPill.textContent = 'In Progress';
+        urgentStatusPill.classList.remove('bg-light-error-container', 'text-light-on-error-container');
+        urgentStatusPill.classList.add('bg-warning-container', 'text-on-warning-container');
+        acceptUrgentBtn.textContent = 'In Progress';
+        acceptUrgentBtn.disabled = true;
+        acceptUrgentBtn.classList.add('opacity-70');
+        document.getElementById('metric-pending').textContent = '0';
+        document.getElementById('metric-progress').textContent = '2';
+        document.getElementById('alert-count-badge').textContent = 'Accepted';
+        showToast('Task #SPC-2051 accepted. Status updated to In Progress.');
+      });
+
+      // GPS Navigation modal
+      document.querySelectorAll('.navigate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const lat = btn.getAttribute('data-lat');
+          const lng = btn.getAttribute('data-lng');
+          const zone = btn.getAttribute('data-zone');
+          navZoneText.textContent = zone;
+          navCoordsText.textContent = lat + ', ' + lng;
+          gmapsLink.href = 'https://maps.google.com/?q=' + lat + ',' + lng;
+          navModal.classList.remove('hidden');
+        });
+      });
+      closeNavModal.addEventListener('click', () => navModal.classList.add('hidden'));
+
+      // Proof modal
+      openProofBtn.addEventListener('click', () => {
+        proofError.classList.add('hidden');
+        proofModal.classList.remove('hidden');
+      });
+      closeProofModal.addEventListener('click', () => proofModal.classList.add('hidden'));
+      const galleryAfterPhoto = document.getElementById('gallery-after-photo');
+      const afterGalleryInput = document.getElementById('after-gallery-input');
+      changeAfterPhoto.addEventListener('click', () => afterPhotoInput.click());
+      galleryAfterPhoto.addEventListener('click', () => afterGalleryInput.click());
+      function handleProofFile(input) {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => { afterProofImg.src = ev.target.result; };
+        reader.readAsDataURL(file);
+      }
+      afterPhotoInput.addEventListener('change', () => handleProofFile(afterPhotoInput));
+      afterGalleryInput.addEventListener('change', () => handleProofFile(afterGalleryInput));
+
+      confirmResolveBtn.addEventListener('click', () => {
+        if (resolutionNote.value.trim().length < 8) {
+          proofError.classList.remove('hidden');
+          resolutionNote.focus();
+          return;
+        }
+        proofError.classList.add('hidden');
+        proofModal.classList.add('hidden');
+        ongoingStatusPill.textContent = 'Resolved';
+        ongoingStatusPill.classList.remove('bg-warning-container', 'text-on-warning-container');
+        ongoingStatusPill.classList.add('bg-success-container', 'text-on-success-container');
+        openProofBtn.textContent = 'Resolved · Proof Saved';
+        openProofBtn.disabled = true;
+        openProofBtn.classList.add('opacity-70');
+        document.getElementById('task-ongoing').setAttribute('data-task-status', 'resolved');
+        document.getElementById('metric-progress').textContent = Math.max(0, parseInt(document.getElementById('metric-progress').textContent, 10) - 1);
+        document.getElementById('metric-resolved').textContent = parseInt(document.getElementById('metric-resolved').textContent, 10) + 1;
+        showToast('Proof uploaded! Complaint #SPC-2048 marked Resolved and user notified.');
+      });
+    })();
+  </script>
+
+
+</body></html>
